@@ -1,10 +1,32 @@
 {
   "name": "@langpavel/video-downloader",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "description": "Interactive terminal video downloader for HLS (M3U8) streams, with resumable downloads and offline MP4 output.",
+  "keywords": [
+    "cli",
+    "tui",
+    "terminal",
+    "video",
+    "video-downloader",
+    "hls",
+    "m3u8",
+    "http-live-streaming",
+    "ffmpeg",
+    "mp4",
+    "offline",
+    "opentui",
+    "svelte"
+  ],
   "license": "MIT",
   "author": "Pavel Lang <langpavel@phpskelet.org>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/langpavel/video-downloader.git"
+  },
+  "homepage": "https://github.com/langpavel/video-downloader#readme",
+  "bugs": {
+    "url": "https://github.com/langpavel/video-downloader/issues"
+  },
   "type": "module",
   "main": "dist/index.js",
   "exports": "./dist/index.js",
@@ -13,6 +35,7 @@
   },
   "files": [
     "dist/index.js",
+    "CHANGELOG.md",
     "THIRD-PARTY-LICENSES.md"
   ],
   "engines": {
@@ -26,6 +49,10 @@
     "build": "vp pack",
     "build:exe": "vp run build && bun scripts/build.ts",
     "prepack": "vp run build",
+    "changeset": "changeset add",
+    "changeset:status": "changeset status --verbose",
+    "changeset:version": "changeset version",
+    "changeset:publish-plan": "changeset publish-plan",
     "lint": "vp fmt --check . && vp lint && vp lint .",
     "format": "vp fmt .",
     "check": "vp check && vp run check:svelte && knip",

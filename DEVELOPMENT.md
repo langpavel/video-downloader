@@ -24,18 +24,34 @@ The test suite includes parser and local HTTP recovery tests. To verify playback
 
 ## Changesets
 
-For each release-affecting commit, run `pnpm exec changeset add`, choose the appropriate version bump, and stage the new changeset alongside the changes it describes. Run `pnpm exec changeset status` to review the release plan. Development-only documentation and test changes can be committed without a changeset.
+For each release-affecting commit, run `pnpm changeset`, choose the appropriate version bump, and stage the new changeset alongside the changes it describes. Development-only documentation and test changes can be committed without a changeset.
 
-The Vite+ pre-commit hook checks for a staged changeset when release files change. If hooks are missing from your checkout, run `vp hooks enable`. When preparing a release, run `pnpm exec changeset version` and commit the resulting version and changelog changes separately.
+| Command                       | Purpose                                           |
+| ----------------------------- | ------------------------------------------------- |
+| `pnpm changeset`              | Add a release note and choose a version bump      |
+| `pnpm changeset:status`       | Review pending changesets and the next version    |
+| `pnpm changeset:version`      | Apply pending changesets and update the changelog |
+| `pnpm changeset:publish-plan` | Check which versions are ready to publish         |
+
+The Vite+ pre-commit hook checks for a staged changeset when release files change. If hooks are missing from your checkout, run `vp hooks enable`.
 
 ## Build and publish
 
-Build the Node.js CLI with Vite+ and inspect the npm package before publishing.
+Review the pending changesets, then apply them and commit the resulting version and changelog changes separately from implementation changes.
 
 ```sh
-pnpm build
+pnpm changeset:status
+pnpm changeset:version
+```
+
+Run the checks, review the registry publish plan, and inspect the npm package before publishing.
+
+```sh
+pnpm check
+pnpm test
+pnpm changeset:publish-plan
 pnpm pack
-pnpm publish --access public
+pnpm publish
 ```
 
 The build produces `dist/index.js` and runs automatically before packing or publishing. Update [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) when bundled dependencies change.

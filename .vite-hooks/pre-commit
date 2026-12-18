@@ -20,10 +20,10 @@ is_version_commit() {
 
 if ! git diff --cached --quiet -- \
   src scripts package.json pnpm-lock.yaml pnpm-workspace.yaml vite.config.ts tsconfig.json \
-  bunfig.toml README.md LICENSE THIRD-PARTY-LICENSES.md \
+  bunfig.toml README.md CHANGELOG.md LICENSE THIRD-PARTY-LICENSES.md \
   ':(exclude,glob)src/**/*.test.ts' ':(exclude,glob)src/**/*.spec.ts'; then
   if ! has_new_changeset && ! is_version_commit; then
-    echo 'Release changes require a staged changeset. Run pnpm exec changeset add and stage the new file.' >&2
+    echo 'Release changes require a staged changeset. Run pnpm changeset and stage the new file.' >&2
     exit 1
   fi
 fi
