@@ -22,6 +22,12 @@ pnpm test
 
 The test suite includes parser and local HTTP recovery tests. To verify playback manually, use `ffprobe` on both outputs after disconnecting from the network and compare durations and tracks.
 
+## Changesets
+
+For each release-affecting commit, run `pnpm exec changeset add`, choose the appropriate version bump, and stage the new changeset alongside the changes it describes. Run `pnpm exec changeset status` to review the release plan. Development-only documentation and test changes can be committed without a changeset.
+
+The Vite+ pre-commit hook checks for a staged changeset when release files change. If hooks are missing from your checkout, run `vp hooks enable`. When preparing a release, run `pnpm exec changeset version` and commit the resulting version and changelog changes separately.
+
 ## Build and publish
 
 Build the Node.js CLI with Vite+ and inspect the npm package before publishing.

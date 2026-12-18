@@ -1,1 +1,31 @@
+has_new_changeset() {
+  git diff --cached --name-only --diff-filter=A -- '.changeset/*.md' | (
+    while IFS= read -r file; do
+      if git show ":$file" | grep -Eq "^['\"]?@langpavel/video-downloader['\"]?:[[:space:]]+(patch|minor|major)[[:space:]]*$"; then
+        exit 0
+      fi
+    done
+    exit 1
+  )
+}
+
+is_version_commit() {
+  git diff --cached --quiet -- . \
+    ':(exclude)package.json' ':(exclude)pnpm-lock.yaml' \
+    ':(exclude)CHANGELOG.md' ':(exclude).changeset/**' &&
+    git diff --cached --name-only --diff-filter=D -- '.changeset/*.md' | grep -q . &&
+    git diff --cached -- package.json | grep -q '^+  "version":' &&
+    ! git diff --cached --quiet -- CHANGELOG.md
+}
+
+if ! git diff --cached --quiet -- \
+  src scripts package.json pnpm-lock.yaml pnpm-workspace.yaml vite.config.ts tsconfig.json \
+  bunfig.toml README.md LICENSE THIRD-PARTY-LICENSES.md \
+  ':(exclude,glob)src/**/*.test.ts' ':(exclude,glob)src/**/*.spec.ts'; then
+  if ! has_new_changeset && ! is_version_commit; then
+    echo 'Release changes require a staged changeset. Run pnpm exec changeset add and stage the new file.' >&2
+    exit 1
+  fi
+fi
+
 vp staged
