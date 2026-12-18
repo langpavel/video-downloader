@@ -1,6 +1,6 @@
 {
   "name": "@langpavel/video-downloader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactive terminal video downloader for HLS (M3U8) streams, with resumable downloads and offline MP4 output.",
   "keywords": [
     "cli",
