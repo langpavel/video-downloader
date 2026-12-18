@@ -1,0 +1,5 @@
+node_modules/
+tmp/
+downloads/
+dist/
+dist-exe/
