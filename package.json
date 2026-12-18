@@ -4,7 +4,7 @@
   "description": "",
   "keywords": [],
   "license": "MIT",
-  "author": "You and Codex",
+  "author": "Pavel Lang <langpavel@phpskelet.org>",
   "type": "module",
   "main": "dist/index.js",
   "exports": "./dist/index.js",
@@ -12,7 +12,8 @@
     "video-downloader": "dist/index.js"
   },
   "files": [
-    "dist/index.js"
+    "dist/index.js",
+    "THIRD-PARTY-LICENSES.md"
   ],
   "engines": {
     "node": ">=26.10.0"
